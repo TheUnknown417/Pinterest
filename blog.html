@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Edit — Velourè Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F2EC;
+    --ivory: #FAF7F2;
+    --espresso: #2C1A0E;
+    --burgundy: #6B2737;
+    --blush: #E8C9BB;
+    --champagne: #C9A96E;
+    --white: #FFFFFF;
+    --text-dark: #1A0F08;
+    --text-mid: #5A4A3A;
+    --text-light: #9A8A7A;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    opacity: 0;
+    animation: fadeInPage 0.8s ease forwards 0.1s;
+  }
+  @keyframes fadeInPage { to { opacity: 1; } }
+
+  /* NAV - same as index */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 5%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(247, 242, 236, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+    transition: var(--transition);
+  }
+  nav.scrolled { background: rgba(247,242,236,0.96); box-shadow: 0 4px 30px rgba(44,26,14,0.08); }
+  .nav-logo { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; color: var(--espresso); letter-spacing: 0.08em; text-decoration: none; }
+  .nav-links { display: flex; align-items: center; gap: 2.4rem; list-style: none; }
+  .nav-links a { font-family: var(--font-body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.3s ease; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--burgundy); transition: width 0.3s ease; }
+  .nav-links a:hover { color: var(--espresso); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--burgundy); }
+  .nav-pinterest { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: transparent; border: 1px solid var(--champagne); color: var(--burgundy); text-decoration: none; transition: var(--transition); }
+  .nav-pinterest:hover { background: var(--burgundy); border-color: var(--burgundy); color: var(--white); }
+  .nav-pinterest svg { width: 16px; height: 16px; fill: currentColor; }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .nav-hamburger span { display: block; width: 24px; height: 1px; background: var(--espresso); }
+
+  /* PAGE HEADER */
+  .page-header {
+    padding: 160px 5% 80px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--ivory) 0%, var(--cream) 100%);
+  }
+  .page-header::before {
+    content: 'THE\AEDIT';
+    white-space: pre;
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 9rem;
+    font-weight: 700;
+    color: rgba(201,169,110,0.06);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .page-header-inner { max-width: 600px; position: relative; z-index: 1; }
+  .page-label { font-family: var(--font-body); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.8rem; display: block; }
+  .page-title { font-family: var(--font-display); font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 300; color: var(--espresso); line-height: 1.05; margin-bottom: 1rem; }
+  .page-title em { font-style: italic; color: var(--burgundy); }
+  .page-subtitle { font-family: var(--font-body); font-size: 1rem; font-weight: 300; color: var(--text-mid); max-width: 420px; }
+
+  /* CATEGORY FILTER */
+  .filter-bar {
+    padding: 0 5%;
+    background: var(--white);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 72px;
+    z-index: 100;
+  }
+  .filter-btn {
+    padding: 18px 28px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+  .filter-btn:hover, .filter-btn.active { color: var(--burgundy); border-bottom-color: var(--burgundy); }
+
+  /* MAIN LAYOUT */
+  .blog-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 64px;
+    padding: 64px 5% 100px;
+    align-items: start;
+  }
+
+  /* POSTS GRID */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .post-card {
+    background: var(--white);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .post-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(44,26,14,0.1); }
+  .post-card-img { overflow: hidden; aspect-ratio: 4/3; }
+  .post-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; display: block; }
+  .post-card:hover .post-card-img img { transform: scale(1.07); }
+  .post-card-body { padding: 24px; }
+  .post-category { font-family: var(--font-body); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--burgundy); margin-bottom: 8px; display: block; }
+  .post-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; line-height: 1.3; color: var(--espresso); margin-bottom: 10px; }
+  .post-excerpt { font-size: 0.84rem; font-weight: 300; color: var(--text-mid); line-height: 1.7; margin-bottom: 18px; }
+  .post-meta { display: flex; align-items: center; justify-content: space-between; }
+  .post-date { font-size: 0.70rem; color: var(--text-light); letter-spacing: 0.06em; }
+  .btn-read {
+    display: inline-block;
+    padding: 9px 20px;
+    border: 1px solid var(--espresso);
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+  .btn-read:hover { background: var(--espresso); color: var(--cream); }
+
+  /* FEATURED POST (first card) */
+  .post-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .post-card.featured .post-card-img { aspect-ratio: auto; height: 100%; min-height: 320px; }
+  .post-card.featured .post-card-body { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+  .post-card.featured .post-title { font-size: 2rem; margin-bottom: 16px; }
+  .post-card.featured .post-excerpt { font-size: 0.92rem; margin-bottom: 28px; }
+  .featured-badge { display: inline-block; background: var(--champagne); color: var(--espresso); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 10px; margin-bottom: 12px; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 40px; }
+  .sidebar-widget { background: var(--white); padding: 28px; }
+  .widget-title { font-family: var(--font-body); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--champagne); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(201,169,110,0.2); }
+
+  .widget-about-img { width: 100%; height: 180px; object-fit: cover; display: block; margin-bottom: 16px; }
+  .widget-about-text { font-size: 0.86rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 14px; }
+  .widget-link { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--burgundy); text-decoration: none; }
+
+  .popular-posts { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .popular-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(201,169,110,0.1); }
+  .popular-item:last-child { border-bottom: none; }
+  .popular-item img { width: 64px; height: 64px; object-fit: cover; flex-shrink: 0; }
+  .popular-item-info {}
+  .popular-item-cat { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--champagne); }
+  .popular-item-title { font-family: var(--font-display); font-size: 0.95rem; color: var(--espresso); line-height: 1.3; }
+  .popular-item-title a { text-decoration: none; color: inherit; }
+  .popular-item-title a:hover { color: var(--burgundy); }
+
+  .categories-list { list-style: none; display: flex; flex-direction: column; }
+  .categories-list li { border-bottom: 1px solid rgba(201,169,110,0.1); }
+  .categories-list a { display: flex; justify-content: space-between; padding: 12px 0; font-size: 0.88rem; color: var(--text-mid); text-decoration: none; transition: color 0.3s ease; }
+  .categories-list a:hover { color: var(--burgundy); }
+  .cat-count { font-size: 0.75rem; color: var(--text-light); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* FOOTER */
+  footer { background: var(--text-dark); padding: 64px 5% 32px; color: rgba(232,201,187,0.6); }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(201,169,110,0.1); margin-bottom: 32px; }
+  .footer-logo { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--cream); text-decoration: none; display: block; margin-bottom: 16px; letter-spacing: 0.06em; }
+  .footer-about { font-size: 0.85rem; line-height: 1.8; max-width: 280px; }
+  .footer-col-title { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--champagne); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { font-size: 0.86rem; color: rgba(232,201,187,0.6); text-decoration: none; transition: color 0.3s ease; }
+  .footer-links a:hover { color: var(--champagne); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .footer-copy { font-size: 0.76rem; color: rgba(232,201,187,0.35); }
+  .footer-disclaimer { font-size: 0.72rem; color: rgba(232,201,187,0.35); font-style: italic; max-width: 420px; text-align: right; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .blog-layout { grid-template-columns: 1fr; gap: 48px; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: rgba(247,242,236,0.98); padding: 24px 5%; gap: 20px; border-bottom: 1px solid rgba(201,169,110,0.2); }
+    .posts-grid { grid-template-columns: 1fr; }
+    .post-card.featured { grid-column: span 1; display: block; }
+    .post-card.featured .post-card-img { height: 260px; }
+    .sidebar { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-disclaimer { text-align: left; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .page-header::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">Velourè</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="blog.html" class="active">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li>
+      <a href="https://pinterest.com" target="_blank" class="nav-pinterest">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      </a>
+    </li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <span class="page-label">Velourè Journal</span>
+    <h1 class="page-title">The <em>Edit</em></h1>
+    <p class="page-subtitle">Style intelligence for women who choose with intention. Every piece, considered.</p>
+  </div>
+</header>
+
+<!-- CATEGORY FILTER -->
+<div class="filter-bar">
+  <button class="filter-btn active">All</button>
+  <button class="filter-btn">Bags</button>
+  <button class="filter-btn">Jewelry</button>
+  <button class="filter-btn">Shoes</button>
+  <button class="filter-btn">Trend Reports</button>
+  <button class="filter-btn">Style Guides</button>
+</div>
+
+<!-- BLOG LAYOUT -->
+<div class="blog-layout">
+  <!-- POSTS -->
+  <main>
+    <div class="posts-grid">
+
+      <!-- Featured -->
+      <article class="post-card featured reveal">
+        <div class="post-card-img">
+          <img src="https://picsum.photos/seed/post-bags-top10/800/600" alt="Top 10 Bags 2025" loading="lazy">
+        </div>
+        <div class="post-card-body">
+          <span class="featured-badge">Editor's Pick</span>
+          <span class="post-category">Bags</span>
+          <h2 class="post-title">The 10 Bags You'll Reach for Every Single Day of 2025</h2>
+          <p class="post-excerpt">From the perfectly proportioned tote to the evening bag that earns compliments before you've even sat down. This is your definitive guide to the most considered, most covetable bags of the year — the ones that actually earn their space in your wardrobe.</p>
+          <div class="post-meta">
+            <span class="post-date">May 14, 2025</span>
+            <a href="post.html" class="btn-read">Read More</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="post-card reveal">
+        <div class="post-card-img">
+          <img src="https://picsum.photos/seed/post-earring/600/450" alt="Statement earrings" loading="lazy">
+        </div>
+        <div class="post-card-body">
+          <span class="post-category">Jewelry</span>
+          <h3 class="post-title">The Return of the Statement Earring</h3>
+          <p class="post-excerpt">Bold, architectural, unapologetic. The earring has reclaimed its throne.</p>
+          <div class="post-meta">
+            <span class="post-date">May 9, 2025</span>
+            <a href="post.html" class="btn-read">Read</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="post-card reveal">
+        <div class="post-card-img">
+          <img src="https://picsum.photos/seed/post-sandals/600/450" alt="Summer sandals" loading="lazy">
+        </div>
+        <div class="post-card-body">
+          <span class="post-category">Shoes</span>
+          <h3 class="post-title">Summer Sandals That Deserve Their Own Suitcase</h3>
+          <p class="post-excerpt">Sculptural, conversation-starting, and worth every penny of the splurge.</p>
+          <div class="post-meta">
+            <span class="post-date">May 2, 2025</span>
+            <a href="post.html" class="btn-read">Read</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="post-card reveal">
+        <div class="post-card-img">
+          <img src="https://picsum.photos/seed/post-layering/600/450" alt="Jewelry layering" loading="lazy">
+        </div>
+        <div class="post-card-body">
+          <span class="post-category">Style Guide</span>
+          <h3 class="post-title">The Art of Jewelry Layering Without Looking Chaotic</h3>
+          <p class="post-excerpt">Rules for mixing metals, weights, and styles that actually work.</p>
+          <div class="post-meta">
+            <span class="post-date">Apr 28, 2025</span>
+            <a href="post.html" class="btn-read">Read</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="post-card reveal">
+        <div class="post-card-img">
+          <img src="https://picsum.photos/seed/post-crossbody/600/450" alt="Crossbody bags" loading="lazy">
+        </div>
+        <div class="post-card-body">
+          <span class="post-category">Bags</span>
+          <h3 class="post-title">The Case for the Micro Bag (and How to Actually Use It)</h3>
+          <p class="post-excerpt">Tiny bag, enormous impact. Here's how to make the most minimal silhouette work for real life.</p>
+          <div class="post-meta">
+            <span class="post-date">Apr 21, 2025</span>
+            <a href="post.html" class="btn-read">Read</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="post-card reveal">
+        <div class="post-card-img">
+          <img src="https://picsum.photos/seed/post-mules/600/450" alt="Heeled mules" loading="lazy">
+        </div>
+        <div class="post-card-body">
+          <span class="post-category">Shoes</span>
+          <h3 class="post-title">Heeled Mules Are the Shoe the Season Deserves</h3>
+          <p class="post-excerpt">Effortless, polished, and undeniably now. Your next footwear obsession, curated.</p>
+          <div class="post-meta">
+            <span class="post-date">Apr 15, 2025</span>
+            <a href="post.html" class="btn-read">Read</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-widget reveal">
+      <p class="widget-title">About Velourè</p>
+      <img src="https://picsum.photos/seed/about-sidebar/300/180" alt="About Velourè" class="widget-about-img" loading="lazy">
+      <p class="widget-about-text">We edit the world of fashion accessories so you don't have to. Every recommendation is chosen with obsessive attention to quality, design, and lasting appeal.</p>
+      <a href="about.html" class="widget-link">Our Story →</a>
+    </div>
+
+    <div class="sidebar-widget reveal">
+      <p class="widget-title">Popular Posts</p>
+      <ul class="popular-posts">
+        <li class="popular-item">
+          <img src="https://picsum.photos/seed/pop1/64/64" alt="" loading="lazy">
+          <div class="popular-item-info">
+            <span class="popular-item-cat">Bags</span>
+            <p class="popular-item-title"><a href="post.html">The 10 Bags You'll Reach for Every Day</a></p>
+          </div>
+        </li>
+        <li class="popular-item">
+          <img src="https://picsum.photos/seed/pop2/64/64" alt="" loading="lazy">
+          <div class="popular-item-info">
+            <span class="popular-item-cat">Jewelry</span>
+            <p class="popular-item-title"><a href="post.html">Return of the Statement Earring</a></p>
+          </div>
+        </li>
+        <li class="popular-item">
+          <img src="https://picsum.photos/seed/pop3/64/64" alt="" loading="lazy">
+          <div class="popular-item-info">
+            <span class="popular-item-cat">Shoes</span>
+            <p class="popular-item-title"><a href="post.html">Summer Sandals Worth the Splurge</a></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-widget reveal">
+      <p class="widget-title">Categories</p>
+      <ul class="categories-list">
+        <li><a href="blog.html">Bags <span class="cat-count">14</span></a></li>
+        <li><a href="blog.html">Jewelry <span class="cat-count">11</span></a></li>
+        <li><a href="blog.html">Shoes <span class="cat-count">9</span></a></li>
+        <li><a href="blog.html">Style Guides <span class="cat-count">7</span></a></li>
+        <li><a href="blog.html">Trend Reports <span class="cat-count">5</span></a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="index.html" class="footer-logo">Velourè</a>
+      <p class="footer-about">Curated for the woman who notices everything. We edit so you don't have to.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Navigate</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">The Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Categories</p>
+      <ul class="footer-links">
+        <li><a href="blog.html">Bags</a></li>
+        <li><a href="blog.html">Jewelry</a></li>
+        <li><a href="blog.html">Shoes</a></li>
+        <li><a href="blog.html">Trend Reports</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Velourè. All rights reserved.</p>
+    <p class="footer-disclaimer">This site contains affiliate links. We may earn a small commission when you shop through our links, at no additional cost to you.</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

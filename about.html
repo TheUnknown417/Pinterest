@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Velourè</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F2EC;
+    --ivory: #FAF7F2;
+    --espresso: #2C1A0E;
+    --burgundy: #6B2737;
+    --blush: #E8C9BB;
+    --champagne: #C9A96E;
+    --white: #FFFFFF;
+    --text-dark: #1A0F08;
+    --text-mid: #5A4A3A;
+    --text-light: #9A8A7A;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--text-dark); font-family: var(--font-body); font-weight: 300; line-height: 1.7; overflow-x: hidden; opacity: 0; animation: fadeIn 0.8s ease forwards 0.1s; }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 5%; height: 72px; display: flex; align-items: center; justify-content: space-between; background: rgba(247,242,236,0.82); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(201,169,110,0.2); transition: var(--transition); }
+  nav.scrolled { background: rgba(247,242,236,0.96); box-shadow: 0 4px 30px rgba(44,26,14,0.08); }
+  .nav-logo { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; color: var(--espresso); letter-spacing: 0.08em; text-decoration: none; }
+  .nav-links { display: flex; align-items: center; gap: 2.4rem; list-style: none; }
+  .nav-links a { font-family: var(--font-body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.3s ease; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--burgundy); transition: width 0.3s ease; }
+  .nav-links a:hover { color: var(--espresso); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--burgundy); }
+  .nav-pinterest { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: transparent; border: 1px solid var(--champagne); color: var(--burgundy); text-decoration: none; transition: var(--transition); }
+  .nav-pinterest:hover { background: var(--burgundy); border-color: var(--burgundy); color: var(--white); }
+  .nav-pinterest svg { width: 16px; height: 16px; fill: currentColor; }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .nav-hamburger span { display: block; width: 24px; height: 1px; background: var(--espresso); }
+
+  /* ABOUT HERO */
+  .about-hero {
+    padding: 160px 5% 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 85vh;
+  }
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 90% 10%, rgba(201,169,110,0.1) 0%, transparent 50%),
+      linear-gradient(135deg, var(--ivory) 0%, var(--cream) 100%);
+  }
+  .about-hero-left { position: relative; z-index: 1; }
+  .about-hero-eyebrow { font-family: var(--font-body); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--champagne); margin-bottom: 1.2rem; display: block; opacity: 0; animation: revealUp 0.8s ease forwards 0.6s; }
+  @keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
+  .about-hero-title { font-family: var(--font-display); font-size: clamp(3.5rem, 7vw, 7rem); font-weight: 300; color: var(--espresso); line-height: 1.05; margin-bottom: 2rem; opacity: 0; transform: translateY(30px); animation: revealUp 1s ease forwards 0.8s; }
+  .about-hero-title em { font-style: italic; color: var(--burgundy); }
+  .about-hero-tagline { font-family: var(--font-display); font-size: 1.3rem; font-weight: 300; font-style: italic; color: var(--text-mid); margin-bottom: 2rem; opacity: 0; transform: translateY(20px); animation: revealUp 0.8s ease forwards 1s; }
+  .about-hero-intro { font-size: 0.96rem; color: var(--text-mid); max-width: 480px; line-height: 1.85; opacity: 0; transform: translateY(20px); animation: revealUp 0.8s ease forwards 1.1s; }
+  .about-hero-right { position: relative; z-index: 1; opacity: 0; transform: translateX(40px); animation: revealRight 1s ease forwards 0.9s; }
+  @keyframes revealRight { to { opacity: 1; transform: translateX(0); } }
+  .about-hero-img-wrap { position: relative; }
+  .about-hero-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+  .about-hero-img-accent { position: absolute; bottom: -24px; left: -24px; width: 180px; height: 180px; object-fit: cover; border: 6px solid var(--cream); }
+  .about-hero-caption { position: absolute; top: 32px; right: -20px; writing-mode: vertical-lr; font-family: var(--font-body); font-size: 0.64rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--champagne); }
+
+  /* MISSION */
+  .mission {
+    padding: 100px 5%;
+    background: var(--espresso);
+    position: relative;
+    overflow: hidden;
+  }
+  .mission::before {
+    content: '';
+    position: absolute;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.05);
+    top: -300px; right: -200px;
+  }
+  .mission-inner { max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+  .mission-label { font-family: var(--font-body); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(201,169,110,0.6); margin-bottom: 1.2rem; display: block; }
+  .mission-title { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; color: var(--cream); line-height: 1.15; margin-bottom: 2.4rem; }
+  .mission-title em { font-style: italic; color: var(--champagne); }
+  .mission-text { font-size: 1.05rem; font-weight: 300; color: rgba(232,201,187,0.75); line-height: 1.9; max-width: 620px; margin: 0 auto; }
+  .mission-rule { width: 60px; height: 1px; background: rgba(201,169,110,0.3); margin: 2.5rem auto; }
+
+  /* WHAT WE COVER */
+  .covers {
+    padding: 100px 5%;
+    background: var(--ivory);
+  }
+  .covers-header { text-align: center; margin-bottom: 64px; }
+  .section-label { font-family: var(--font-body); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.8rem; display: block; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; color: var(--espresso); }
+  .section-title em { font-style: italic; color: var(--burgundy); }
+  .covers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid rgba(201,169,110,0.15); }
+  .cover-item { padding: 56px 40px; text-align: center; border-right: 1px solid rgba(201,169,110,0.15); transition: background 0.4s ease; position: relative; overflow: hidden; }
+  .cover-item:last-child { border-right: none; }
+  .cover-item::before { content: ''; position: absolute; inset: 0; background: var(--espresso); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s ease; }
+  .cover-item:hover::before { transform: scaleY(1); }
+  .cover-icon { width: 64px; height: 64px; margin: 0 auto 24px; position: relative; z-index: 1; }
+  .cover-icon svg { width: 100%; height: 100%; }
+  .cover-name { font-family: var(--font-display); font-size: 2rem; font-weight: 400; color: var(--espresso); margin-bottom: 12px; transition: color 0.4s ease; position: relative; z-index: 1; }
+  .cover-desc { font-size: 0.86rem; color: var(--text-mid); line-height: 1.7; transition: color 0.4s ease; position: relative; z-index: 1; }
+  .cover-item:hover .cover-name { color: var(--champagne); }
+  .cover-item:hover .cover-desc { color: rgba(232,201,187,0.7); }
+  .cover-item:hover .cover-icon svg path, .cover-item:hover .cover-icon svg circle, .cover-item:hover .cover-icon svg rect { stroke: var(--champagne); }
+
+  /* APPROACH */
+  .approach {
+    padding: 100px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .approach-img-col { position: relative; }
+  .approach-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+  .approach-img-label { position: absolute; bottom: -16px; right: -16px; background: var(--champagne); padding: 20px 28px; font-family: var(--font-display); font-size: 1.4rem; font-style: italic; color: var(--espresso); max-width: 200px; line-height: 1.3; }
+  .approach-text-col {}
+  .approach-text-col p { font-size: 0.96rem; color: var(--text-mid); line-height: 1.9; margin-bottom: 1.4rem; }
+  .approach-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 3rem; }
+  .stat { padding: 24px; background: var(--ivory); border-left: 3px solid var(--champagne); }
+  .stat-num { font-family: var(--font-display); font-size: 3rem; font-weight: 300; color: var(--espresso); line-height: 1; }
+  .stat-label { font-size: 0.76rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); margin-top: 4px; }
+
+  /* AFFILIATE DISCLOSURE */
+  .affiliate-disclosure {
+    padding: 80px 5%;
+    background: var(--cream);
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+  .disclosure-inner { max-width: 720px; }
+  .disclosure-title { font-family: var(--font-display); font-size: 2rem; font-weight: 400; color: var(--espresso); margin-bottom: 1.2rem; }
+  .disclosure-text { font-size: 0.94rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 1rem; }
+  .disclosure-box { background: var(--ivory); border: 1px solid rgba(201,169,110,0.2); padding: 28px 32px; margin-top: 2rem; border-left: 4px solid var(--champagne); }
+  .disclosure-box p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.8; font-style: italic; }
+
+  /* FOOTER */
+  footer { background: var(--text-dark); padding: 64px 5% 32px; color: rgba(232,201,187,0.6); }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(201,169,110,0.1); margin-bottom: 32px; }
+  .footer-logo { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--cream); text-decoration: none; display: block; margin-bottom: 16px; letter-spacing: 0.06em; }
+  .footer-about-text { font-size: 0.85rem; line-height: 1.8; max-width: 280px; }
+  .footer-col-title { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--champagne); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { font-size: 0.86rem; color: rgba(232,201,187,0.6); text-decoration: none; transition: color 0.3s ease; }
+  .footer-links a:hover { color: var(--champagne); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .footer-copy { font-size: 0.76rem; color: rgba(232,201,187,0.35); }
+  .footer-disclaimer { font-size: 0.72rem; color: rgba(232,201,187,0.35); font-style: italic; max-width: 420px; text-align: right; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    .about-hero { grid-template-columns: 1fr; min-height: auto; }
+    .about-hero-right { display: none; }
+    .approach { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: rgba(247,242,236,0.98); padding: 24px 5%; gap: 20px; border-bottom: 1px solid rgba(201,169,110,0.2); }
+    .covers-grid { grid-template-columns: 1fr; }
+    .cover-item { border-right: none; border-bottom: 1px solid rgba(201,169,110,0.15); }
+    .cover-item:last-child { border-bottom: none; }
+    .approach-stats { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-disclaimer { text-align: left; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">Velourè</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li>
+      <a href="https://pinterest.com" target="_blank" class="nav-pinterest">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      </a>
+    </li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+  <div class="about-hero-left">
+    <span class="about-hero-eyebrow">Our Story</span>
+    <h1 class="about-hero-title">The eye<br>behind<br>the <em>edit.</em></h1>
+    <p class="about-hero-tagline">Curated for the woman who notices everything.</p>
+    <p class="about-hero-intro">Velourè was built on a simple premise: the internet has too many opinions and not enough curation. We exist for the woman who already knows her taste — she just needs someone she trusts to do the relentless, time-consuming work of finding the pieces that earn it.</p>
+  </div>
+  <div class="about-hero-right">
+    <div class="about-hero-img-wrap">
+      <img src="https://picsum.photos/seed/about-hero/600/800" alt="About Velourè" class="about-hero-img">
+      <img src="https://picsum.photos/seed/about-hero-accent/300/300" alt="" class="about-hero-img-accent">
+      <span class="about-hero-caption">Spring / Summer 2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission reveal">
+  <div class="mission-inner">
+    <span class="mission-label">What We Believe</span>
+    <h2 class="mission-title">Style isn't about owning more.<br>It's about choosing <em>better.</em></h2>
+    <div class="mission-rule"></div>
+    <p class="mission-text">We believe that the most stylish women aren't the ones with the fullest wardrobes — they're the ones who have learned to choose. Velourè is built for that kind of woman. Our mission is to make exceptional accessories discoverable, understandable, and genuinely desirable — without the noise that usually surrounds them. Every story we publish, every bag we recommend, every earring we obsess over, is filtered through one question: is this truly worth your attention?</p>
+  </div>
+</section>
+
+<!-- WHAT WE COVER -->
+<section class="covers">
+  <div class="covers-header reveal">
+    <span class="section-label">The Categories</span>
+    <h2 class="section-title">What We <em>Cover</em></h2>
+  </div>
+  <div class="covers-grid reveal">
+    <div class="cover-item">
+      <div class="cover-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="20" width="48" height="36" rx="2" stroke="#2C1A0E" stroke-width="1.5"/>
+          <path d="M22 20C22 14.477 26.477 10 32 10C37.523 10 42 14.477 42 20" stroke="#2C1A0E" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="8" y1="30" x2="56" y2="30" stroke="#2C1A0E" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3 class="cover-name">Bags</h3>
+      <p class="cover-desc">From sculptural totes to evening minaudières, we cover the full spectrum of the bag world — with a bias toward pieces built to outlast the season.</p>
+    </div>
+    <div class="cover-item">
+      <div class="cover-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="24" r="10" stroke="#2C1A0E" stroke-width="1.5"/>
+          <circle cx="32" cy="24" r="4" stroke="#2C1A0E" stroke-width="1.5"/>
+          <path d="M32 34V56" stroke="#2C1A0E" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M22 44H42" stroke="#2C1A0E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="cover-name">Jewelry</h3>
+      <p class="cover-desc">Statement earrings, stacking rings, layered necklaces — the details that complete a look and start a conversation. We find the designers doing it best.</p>
+    </div>
+    <div class="cover-item">
+      <div class="cover-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 40C12 40 14 28 22 26C30 24 36 30 44 28C50 26.5 54 30 54 30" stroke="#2C1A0E" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M12 40H54" stroke="#2C1A0E" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M54 30V40" stroke="#2C1A0E" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M30 26V40" stroke="#2C1A0E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="cover-name">Shoes</h3>
+      <p class="cover-desc">The foundation of any great outfit. We track the footwear that transcends seasons — from heeled mules to architectural sandals that earn their own close-up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach">
+  <div class="approach-img-col reveal">
+    <img src="https://picsum.photos/seed/approach-img/600/750" alt="Our approach" class="approach-img">
+    <div class="approach-img-label">The art of the considered choice.</div>
+  </div>
+  <div class="approach-text-col reveal">
+    <span class="section-label">Our Approach</span>
+    <h2 class="section-title" style="margin-bottom:1.6rem;">How we <em>edit</em></h2>
+    <p>Velourè isn't a shopping aggregator. We don't publish every new arrival or rush to cover trends the moment they appear. Our approach is slower, more considered, and more honest — which means we only write about things we genuinely believe in.</p>
+    <p>Every bag, earring, and shoe on this site has been evaluated against a set of questions we never stop asking: Is the craft exceptional? Does the design serve the wearer? Will this still feel right in three years? Is the price proportionate to the quality? We don't always land on the most expensive option — or the cheapest. We land on the most honest one.</p>
+    <p>When we include affiliate links, we flag them clearly and always explain our reasoning. We would never recommend something for commission that we wouldn't recommend for free.</p>
+    <div class="approach-stats">
+      <div class="stat"><p class="stat-num">46+</p><p class="stat-label">Brands reviewed</p></div>
+      <div class="stat"><p class="stat-num">3×</p><p class="stat-label">Quality tested</p></div>
+      <div class="stat"><p class="stat-num">100%</p><p class="stat-label">Honest edits</p></div>
+      <div class="stat"><p class="stat-num">0</p><p class="stat-label">Sponsored posts</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AFFILIATE DISCLOSURE -->
+<section class="affiliate-disclosure">
+  <div class="disclosure-inner reveal">
+    <h2 class="disclosure-title">Our Affiliate Disclosure</h2>
+    <p class="disclosure-text">Transparency is not optional for us — it is the entire foundation of what we do. Velourè participates in affiliate marketing programs, which means that when you click a link on our site and make a purchase, we may earn a small commission from the retailer.</p>
+    <p class="disclosure-text">This commission comes at no additional cost to you. Prices do not change. Your purchase experience is identical to shopping directly with the retailer.</p>
+    <p class="disclosure-text">More importantly: our editorial opinions are never influenced by affiliate arrangements. We do not accept payment for reviews, we do not allow brands to approve content before publication, and we have turned down affiliate partnerships with brands we didn't believe in.</p>
+    <div class="disclosure-box">
+      <p>"Velourè is a participant in various affiliate programs. Posts may contain affiliate links. We receive a small commission for purchases made through these links — but our recommendations are always honest, always independent, and always based on genuine merit."</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="index.html" class="footer-logo">Velourè</a>
+      <p class="footer-about-text">Curated for the woman who notices everything. We edit so you don't have to.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Navigate</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">The Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Categories</p>
+      <ul class="footer-links">
+        <li><a href="blog.html">Bags</a></li>
+        <li><a href="blog.html">Jewelry</a></li>
+        <li><a href="blog.html">Shoes</a></li>
+        <li><a href="blog.html">Trend Reports</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Velourè. All rights reserved.</p>
+    <p class="footer-disclaimer">This site contains affiliate links. We may earn a small commission when you shop through our links, at no additional cost to you.</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 100); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
